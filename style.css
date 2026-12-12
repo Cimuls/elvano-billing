@@ -1,0 +1,389 @@
+
+/* =================================
+   ELVANO BILLING
+   DESIGN SYSTEM V1.0
+================================= */
+
+:root {
+    --bg: #080b12;
+    --panel: #111722;
+    --panel-light: #192333;
+    --blue: #087cff;
+    --lime: #a5f52b;
+    --white: #f4f7fb;
+    --muted: #8995a8;
+    --border: #263246;
+    --red: #ff4e5b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    min-height: 100vh;
+}
+
+.header {
+    background: #0d131e;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    background: var(--blue);
+    color: white;
+    font-size: 27px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    box-shadow: 0 0 18px #087cff55;
+}
+
+.brand h1 {
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.brand h1 span {
+    color: var(--lime);
+}
+
+.brand p {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 1.5px;
+}
+
+.admin-status {
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--lime);
+    background: #a5f52b15;
+    padding: 9px 12px;
+    border-radius: 20px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--lime);
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 5%;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.subtitle {
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.welcome h2 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 12px;
+    min-width: 0;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    color: var(--lime);
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+.stat-card small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 6px;
+}
+
+.section {
+    margin-bottom: 30px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 10px;
+}
+
+.section-heading h2 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.unit-count {
+    font-size: 10px;
+    color: var(--lime);
+    border: 1px solid #a5f52b55;
+    padding: 7px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.unit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.unit-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    min-width: 0;
+}
+
+.unit-card.active {
+    border-color: var(--lime);
+    box-shadow: 0 0 12px #a5f52b18;
+}
+
+.unit-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 5px;
+}
+
+.unit-name {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.unit-status {
+    font-size: 9px;
+    padding: 5px 7px;
+    border-radius: 5px;
+    background: #a5f52b15;
+    color: var(--lime);
+}
+
+.unit-status.busy {
+    background: #087cff20;
+    color: #53a4ff;
+}
+
+.unit-status.offline {
+    background: #ff4e5b20;
+    color: var(--red);
+}
+
+.unit-time {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.unit-info {
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    min-height: 12px;
+}
+
+.unit-actions {
+    display: flex;
+    gap: 7px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 10px;
+    border-radius: 7px;
+    padding: 11px 8px;
+}
+
+.btn-start {
+    background: var(--blue);
+    color: white;
+    flex: 1;
+}
+
+.btn-stop {
+    background: var(--red);
+    color: white;
+    flex: 1;
+}
+
+.btn-primary {
+    background: var(--lime);
+    color: #101710;
+    width: 100%;
+    padding: 14px;
+    margin-top: 16px;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.settings-card,
+.history-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.setting-item {
+    margin-top: 16px;
+}
+
+.setting-item label {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.setting-item input,
+.setting-item select {
+    width: 100%;
+    padding: 13px;
+    background: #080e18;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.setting-item input:focus,
+.setting-item select:focus {
+    border-color: var(--blue);
+}
+
+.history-list {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 25px 5px;
+    color: var(--muted);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid var(--border);
+}
+
+footer p {
+    color: var(--lime);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+footer small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 6px;
+}
+
+/* RESPONSIVE */
+
+@media (min-width: 700px) {
+    .unit-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .container {
+        padding-top: 35px;
+    }
+}
+
+@media (max-width: 380px) {
+    .stats {
+        gap: 6px;
+    }
+
+    .stat-card {
+        padding: 12px 8px;
+    }
+
+    .stat-card h2 {
+        font-size: 18px;
+    }
+
+    .unit-card {
+        padding: 11px;
+    }
+
+    .unit-time {
+        font-size: 19px;
+    }
+}

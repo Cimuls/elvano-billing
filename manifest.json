@@ -1,0 +1,18 @@
+
+{
+  "id": "/",
+  "name": "ELVANO BILLING - Elvano Station",
+  "short_name": "ELVANO",
+  "description": "Sistem billing rental PlayStation Elvano Station",
+  "lang": "id-ID",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080b12",
+  "theme_color": "#080b12",
+  "categories": [
+    "business",
+    "utilities"
+  ]
+}

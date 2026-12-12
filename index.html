@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b12">
+
+    <title>ELVANO BILLING</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <div>
+                <h1>ELVANO <span>STATION</span></h1>
+                <p>PLAYSTATION BILLING SYSTEM</p>
+            </div>
+        </div>
+
+        <div class="admin-status">
+            <span class="status-dot"></span>
+            ADMIN
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <p class="subtitle">CONTROL PANEL</p>
+                <h2>Dashboard Billing</h2>
+                <p class="description">
+                    Kelola waktu bermain dan transaksi rental PS.
+                </p>
+            </div>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Unit</p>
+                <h2 id="total-unit">6</h2>
+                <small>PlayStation 4</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Sedang Bermain</p>
+                <h2 id="active-unit">0</h2>
+                <small>Unit aktif</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Pendapatan Hari Ini</p>
+                <h2 id="daily-income">Rp0</h2>
+                <small>Transaksi selesai</small>
+            </div>
+
+        </section>
+
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Unit PlayStation</h2>
+                    <p>Pilih unit untuk memulai rental.</p>
+                </div>
+                <span class="unit-count">6 UNIT</span>
+            </div>
+
+            <div class="unit-grid" id="unit-list">
+
+                <!-- Unit akan dibuat melalui JavaScript -->
+
+            </div>
+
+        </section>
+
+        <section class="section settings-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Pengaturan Tarif</h2>
+                    <p>Atur harga rental setiap unit.</p>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <label for="rounding">Pembulatan waktu</label>
+                <select id="rounding">
+                    <option value="15">15 Menit</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <label for="default-rate">Tarif default per jam (Rp)</label>
+                <input
+                    type="number"
+                    id="default-rate"
+                    value="5000"
+                    min="0"
+                    step="500"
+                >
+            </div>
+
+            <button id="save-settings" class="btn-primary">
+                SIMPAN PENGATURAN
+            </button>
+
+        </section>
+
+        <section class="section history-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Transaksi Terakhir</h2>
+                    <p>Riwayat rental pelanggan.</p>
+                </div>
+            </div>
+
+            <div id="history-list" class="history-list">
+                <p class="empty-state">
+                    Belum ada transaksi.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>ELVANO STATION</p>
+        <small>Billing System V1.0</small>
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
