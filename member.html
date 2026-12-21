@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <title>ELVANO MEMBER REWARDS</title>
+  <link rel="stylesheet" href="member.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">ELVANO <span>STATION</span></a>
+    <span class="tagline">PLAY, CONNECT, REPEAT.</span>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow">ELVANO MEMBER REWARDS</p>
+      <h1>Main lebih seru.<br><span>Poin makin banyak.</span></h1>
+      <p>Daftar sebagai member Elvano Station dan kumpulkan poin dari sesi bermain.</p>
+    </section>
+
+    <section class="panel" id="auth-panel">
+      <div class="tabs">
+        <button type="button" class="tab active" id="show-login">LOGIN</button>
+        <button type="button" class="tab" id="show-register">DAFTAR MEMBER</button>
+      </div>
+      <form id="login-form">
+        <label>Email<input id="login-email" type="email" autocomplete="email" required></label>
+        <label>Password<input id="login-password" type="password" autocomplete="current-password" required></label>
+        <button class="primary" type="submit">LOGIN MEMBER</button>
+      </form>
+      <form id="register-form" hidden>
+        <label>Nama lengkap<input id="register-name" type="text" maxlength="80" autocomplete="name" required></label>
+        <label>Email<input id="register-email" type="email" autocomplete="email" required></label>
+        <label>Password<input id="register-password" type="password" minlength="8" autocomplete="new-password" required placeholder="Minimal 8 karakter"></label>
+        <button class="primary" type="submit">BUAT AKUN MEMBER</button>
+      </form>
+      <p class="notice" id="auth-notice" role="status" aria-live="polite">Gunakan email aktif untuk mendaftar.</p>
+    </section>
+
+    <section class="member-area" id="member-area" hidden>
+      <div class="member-head">
+        <div><p class="eyebrow">KARTU MEMBER DIGITAL</p><h2 id="member-name">Member Elvano</h2></div>
+        <button id="logout-button" class="ghost" type="button">LOGOUT</button>
+      </div>
+      <article class="member-card" id="member-card">
+        <div class="card-top"><strong>ELVANO <span>STATION</span></strong><span class="card-chip">MEMBER</span></div>
+        <div class="card-main">
+          <div><p class="card-label">NOMOR MEMBER</p><h2 id="member-number">ELV-----</h2><p class="card-label">NAMA MEMBER</p><strong id="card-name">—</strong></div>
+          <div class="qr-wrap"><div id="member-qr"></div><small>SCAN MEMBER</small></div>
+        </div>
+        <div class="card-bottom"><span>PLAY, CONNECT, REPEAT.</span><span id="member-level-card">ROOKIE</span></div>
+      </article>
+      <button id="download-card" class="primary download" type="button">UNDUH KARTU MEMBER</button>
+      <div class="stats">
+        <div class="stat"><small>POIN TERSEDIA</small><strong id="available-points">0</strong></div>
+        <div class="stat"><small>TOTAL POIN DIDAPAT</small><strong id="total-points">0</strong></div>
+        <div class="stat"><small>LEVEL</small><strong id="member-level">Rookie</strong></div>
+      </div>
+      <p class="notice" id="member-notice">Poin akan bertambah setelah transaksi rental selesai dan dibayar.</p>
+    </section>
+    <footer><a href="./">Kembali ke ELVANO BILLING</a></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="member.js"></script>
+</body>
+</html>

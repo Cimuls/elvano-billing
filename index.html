@@ -23,9 +23,9 @@
             </div>
         </div>
 
-        <div class="admin-status">
+        <div class="admin-status" id="admin-status">
             <span class="status-dot"></span>
-            ADMIN
+            BELUM LOGIN
         </div>
     </header>
 
@@ -39,6 +39,32 @@
                     Kelola waktu bermain dan transaksi rental PS.
                 </p>
             </div>
+        </section>
+
+        <section class="section auth-card">
+            <p class="description">Portal pelanggan: <a href="member.html" style="color:#53a4ff">Buka ELVANO MEMBER REWARDS →</a></p>
+        </section>
+
+        <section class="section auth-card">
+            <div class="section-heading">
+                <div>
+                    <h2>Login Admin Elvano</h2>
+                    <p>Masuk untuk memverifikasi hak akses admin Rewards.</p>
+                </div>
+            </div>
+            <form id="admin-login-form">
+                <div class="setting-item">
+                    <label for="admin-email">Email admin</label>
+                    <input id="admin-email" type="email" autocomplete="username" required placeholder="email admin">
+                </div>
+                <div class="setting-item">
+                    <label for="admin-password">Password</label>
+                    <input id="admin-password" type="password" autocomplete="current-password" required placeholder="Password admin">
+                </div>
+                <button id="admin-login-button" class="btn-primary" type="submit">LOGIN & VERIFIKASI</button>
+                <button id="admin-logout-button" class="btn-secondary" type="button" hidden>LOGOUT</button>
+                <p id="auth-message" class="auth-message" role="status" aria-live="polite">Belum terhubung ke akun admin.</p>
+            </form>
         </section>
 
         <section class="stats">
@@ -138,6 +164,25 @@
         <small>Billing System V1.0</small>
     </footer>
 
+    <div id="qr-modal" class="qr-modal" hidden>
+        <div class="qr-dialog">
+            <h2>SCAN QR MEMBER</h2>
+            <p>Arahkan kamera ke QR kartu member Elvano.</p>
+            <div id="qr-reader"></div>
+            <label for="manual-qr-token">Atau masukkan token QR</label>
+            <input id="manual-qr-token" type="text" autocomplete="off" placeholder="Token QR member">
+            <div class="qr-actions">
+                <button id="manual-qr-submit" class="btn-primary" type="button">CARI MEMBER</button>
+                <button id="skip-member" class="btn-secondary" type="button">LANJUT TANPA MEMBER</button>
+                <button id="cancel-rental" class="btn-secondary" type="button">BATAL</button>
+            </div>
+            <p id="qr-message" class="auth-message" role="status"></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="supabase-config.js"></script>
     <script src="app.js"></script>
 
 </body>
