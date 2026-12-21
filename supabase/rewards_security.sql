@@ -18,6 +18,11 @@ create table if not exists public.reward_point_events (
     created_at timestamptz not null default now()
 );
 
+-- Preserve fractional points (for example, a 30-minute session earns 1.00 or 1.50 points).
+alter table public.members
+    alter column total_points type numeric(10,2) using coalesce(total_points, 0)::numeric(10,2),
+    alter column available_points type numeric(10,2) using coalesce(available_points, 0)::numeric(10,2);
+
 alter table public.elvano_admins enable row level security;
 alter table public.reward_point_events enable row level security;
 
