@@ -387,3 +387,39 @@ footer small {
         font-size: 19px;
     }
 }
+
+
+/* SUPABASE ADMIN LOGIN */
+.auth-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+}
+.auth-card .setting-item input {
+    width: 100%;
+    padding: 13px;
+    background: #080e18;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+.auth-card .setting-item input:focus { border-color: var(--blue); }
+.auth-message {
+    margin-top: 13px;
+    color: var(--lime);
+    font-size: 12px;
+    line-height: 1.5;
+}
+.auth-message.error { color: #ff7b84; }
+.btn-secondary {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    background: #263246;
+    color: var(--white);
+}
+button:disabled { opacity: .65; cursor: wait; }
+[hidden] { display: none !important; }
