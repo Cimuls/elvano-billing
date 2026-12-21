@@ -410,3 +410,107 @@ if ("serviceWorker" in navigator) {
             });
     });
 }
+
+
+// =====================================
+// SUPABASE AUTH — ADMIN VERIFICATION
+// Billing lokal tetap berjalan seperti sebelumnya.
+// Login ini memverifikasi hak admin; belum mengunci
+// tindakan billing atau menyinkronkan transaksi.
+// =====================================
+
+let supabaseClient = null;
+
+function setAuthMessage(message, isError = false) {
+    const element = document.getElementById("auth-message");
+    if (!element) return;
+    element.textContent = message;
+    element.classList.toggle("error", isError);
+}
+
+function setAdminStatus(isAdmin, email = "") {
+    const status = document.getElementById("admin-status");
+    if (!status) return;
+    status.innerHTML = '<span class="status-dot"></span>' +
+        (isAdmin ? "ADMIN TERVERIFIKASI" : "BELUM LOGIN");
+    status.title = email || "";
+    document.getElementById("admin-login-button").hidden = isAdmin;
+    document.getElementById("admin-logout-button").hidden = !isAdmin;
+}
+
+async function verifyAdminSession() {
+    if (!supabaseClient) return;
+    const { data: { user }, error } = await supabaseClient.auth.getUser();
+    if (error || !user) {
+        setAdminStatus(false);
+        return;
+    }
+
+    const { data: isAdmin, error: roleError } =
+        await supabaseClient.rpc("elvano_is_admin");
+
+    if (roleError) {
+        setAdminStatus(false);
+        setAuthMessage("Login berhasil, tetapi pemeriksaan admin gagal: " + roleError.message, true);
+        return;
+    }
+
+    if (isAdmin === true) {
+        setAdminStatus(true, user.email || "");
+        setAuthMessage("Akses admin terverifikasi untuk " + (user.email || "akun ini") + ".");
+    } else {
+        setAdminStatus(false);
+        setAuthMessage("Akun berhasil login, tetapi belum terdaftar sebagai admin Elvano.", true);
+    }
+}
+
+async function initializeSupabaseAuth() {
+    const config = window.ELVANO_SUPABASE_CONFIG;
+    if (!config || !window.supabase || !config.url || !config.anonKey) {
+        setAuthMessage("Konfigurasi Supabase belum tersedia. Periksa supabase-config.js.", true);
+        return;
+    }
+
+    supabaseClient = window.supabase.createClient(config.url, config.anonKey);
+
+    document.getElementById("admin-login-form").addEventListener("submit", async event => {
+        event.preventDefault();
+        const email = document.getElementById("admin-email").value.trim();
+        const password = document.getElementById("admin-password").value;
+        const button = document.getElementById("admin-login-button");
+        button.disabled = true;
+        button.textContent = "MEMERIKSA...";
+        setAuthMessage("Sedang menghubungkan ke Supabase...");
+
+        try {
+            const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+            if (error) throw error;
+            await verifyAdminSession();
+        } catch (error) {
+            setAdminStatus(false);
+            setAuthMessage("Login gagal: " + error.message, true);
+        } finally {
+            button.disabled = false;
+            button.textContent = "LOGIN & VERIFIKASI";
+        }
+    });
+
+    document.getElementById("admin-logout-button").addEventListener("click", async () => {
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) {
+            setAuthMessage("Logout gagal: " + error.message, true);
+            return;
+        }
+        setAdminStatus(false);
+        setAuthMessage("Anda sudah logout dari akun admin.");
+    });
+
+    supabaseClient.auth.onAuthStateChange((_event, _session) => {
+        // Jadwalkan pemeriksaan setelah callback auth selesai.
+        setTimeout(() => verifyAdminSession(), 0);
+    });
+
+    await verifyAdminSession();
+}
+
+initializeSupabaseAuth();
