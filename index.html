@@ -164,7 +164,24 @@
         <small>Billing System V1.0</small>
     </footer>
 
+    <div id="qr-modal" class="qr-modal" hidden>
+        <div class="qr-dialog">
+            <h2>SCAN QR MEMBER</h2>
+            <p>Arahkan kamera ke QR kartu member Elvano.</p>
+            <div id="qr-reader"></div>
+            <label for="manual-qr-token">Atau masukkan token QR</label>
+            <input id="manual-qr-token" type="text" autocomplete="off" placeholder="Token QR member">
+            <div class="qr-actions">
+                <button id="manual-qr-submit" class="btn-primary" type="button">CARI MEMBER</button>
+                <button id="skip-member" class="btn-secondary" type="button">LANJUT TANPA MEMBER</button>
+                <button id="cancel-rental" class="btn-secondary" type="button">BATAL</button>
+            </div>
+            <p id="qr-message" class="auth-message" role="status"></p>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
     <script src="supabase-config.js"></script>
     <script src="app.js"></script>
 
