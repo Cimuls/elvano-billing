@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "elvano-billing-v2-auth";
+const CACHE_NAME = "elvano-billing-v3-rewards-auth";
 
 const APP_FILES = [
     "./",
