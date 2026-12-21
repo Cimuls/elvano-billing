@@ -1,11 +1,12 @@
 
-const CACHE_NAME = "elvano-billing-v1";
+const CACHE_NAME = "elvano-billing-v2-auth";
 
 const APP_FILES = [
     "./",
     "./index.html",
     "./style.css",
     "./app.js",
+    "./supabase-config.js",
     "./manifest.json"
 ];
 
