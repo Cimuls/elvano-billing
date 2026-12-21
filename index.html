@@ -23,9 +23,9 @@
             </div>
         </div>
 
-        <div class="admin-status">
+        <div class="admin-status" id="admin-status">
             <span class="status-dot"></span>
-            ADMIN
+            BELUM LOGIN
         </div>
     </header>
 
@@ -39,6 +39,28 @@
                     Kelola waktu bermain dan transaksi rental PS.
                 </p>
             </div>
+        </section>
+
+        <section class="section auth-card">
+            <div class="section-heading">
+                <div>
+                    <h2>Login Admin Elvano</h2>
+                    <p>Masuk untuk memverifikasi hak akses admin Rewards.</p>
+                </div>
+            </div>
+            <form id="admin-login-form">
+                <div class="setting-item">
+                    <label for="admin-email">Email admin</label>
+                    <input id="admin-email" type="email" autocomplete="username" required placeholder="email admin">
+                </div>
+                <div class="setting-item">
+                    <label for="admin-password">Password</label>
+                    <input id="admin-password" type="password" autocomplete="current-password" required placeholder="Password admin">
+                </div>
+                <button id="admin-login-button" class="btn-primary" type="submit">LOGIN & VERIFIKASI</button>
+                <button id="admin-logout-button" class="btn-secondary" type="button" hidden>LOGOUT</button>
+                <p id="auth-message" class="auth-message" role="status" aria-live="polite">Belum terhubung ke akun admin.</p>
+            </form>
         </section>
 
         <section class="stats">
@@ -138,6 +160,8 @@
         <small>Billing System V1.0</small>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
     <script src="app.js"></script>
 
 </body>
