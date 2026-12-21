@@ -141,3 +141,36 @@ grant execute on function public.award_elvano_points(uuid, text, text, numeric) 
 -- 1) Register/login the owner account through Supabase Auth.
 -- 2) In SQL Editor, replace the UUID below with that account's auth.users.id:
 -- insert into public.elvano_admins(user_id) values ('YOUR-AUTH-USER-UUID');
+
+
+-- Admin-only QR lookup: the raw QR token is never exposed through table-wide reads.
+create or replace function public.lookup_elvano_member_by_qr(p_qr_token text)
+returns table(member_user_id uuid, member_id text, full_name text)
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+    if auth.uid() is null or not public.elvano_is_admin() then
+        raise exception 'Akses ditolak: hanya admin Elvano yang dapat mencari member.';
+    end if;
+    if p_qr_token is null or length(trim(p_qr_token)) < 8 then
+        raise exception 'QR member tidak valid.';
+    end if;
+    return query
+    select m.user_id, m.member_id, m.full_name
+    from public.members m
+    where m.qr_token = trim(p_qr_token)
+    limit 1;
+end;
+$$;
+
+revoke all on function public.lookup_elvano_member_by_qr(text) from public;
+grant execute on function public.lookup_elvano_member_by_qr(text) to authenticated;
+
+drop policy if exists "Admins can read point events" on public.reward_point_events;
+create policy "Admins can read point events"
+on public.reward_point_events for select
+to authenticated
+using (public.elvano_is_admin());
