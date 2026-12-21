@@ -22,3 +22,19 @@ The source_key must be a unique transaction identifier, preventing the same tran
 
 ## Important integration note
 Do not connect this function to the current browser-only billing flow until billing transactions are persisted in Supabase and admin/member identity is verified. The next implementation stage is authentication + synced transaction storage, then QR member card and redemption.
+
+
+## Integrasi QR dan poin otomatis (tahap uji)
+
+1. Buka Supabase Dashboard → SQL Editor.
+2. Buka file `supabase/rewards_security.sql` pada branch `fitur-elvano-rewards`.
+3. Jalankan isi SQL versi terbaru. Ini menambahkan RPC `lookup_elvano_member_by_qr` dan akses baca event untuk admin.
+4. Pastikan akun pemilik sudah terdaftar pada `public.elvano_admins`.
+5. Setelah aplikasi versi branch ini dipublikasikan untuk pengujian, login admin terlebih dahulu.
+6. Tekan MULAI RENTAL → pindai QR member. Jika pelanggan bukan member, pilih LANJUT TANPA MEMBER.
+7. Saat rental selesai, sistem mengirim poin berdasarkan durasi aktual: PS3 2 poin/jam; PS4 dan Steam Deck 3 poin/jam.
+8. Jika koneksi gagal saat pemberian poin, transaksi tetap selesai dan tombol KIRIM ULANG POIN muncul di riwayat.
+
+Pemetaan unit: PS 1–4 = PS3, PS 5 = PS4, PS 6 = Steam Deck. Poin dihitung dari durasi aktual, bukan pembulatan tagihan 15 menit. Kunci transaksi mencegah satu transaksi mendapat poin dua kali.
+
+Catatan: billing masih menyimpan sesi dan riwayat secara lokal di perangkat. Sinkronisasi transaksi lintas perangkat belum termasuk tahap ini. Jangan gabungkan ke `main` sebelum uji kamera, login admin, lookup QR, dan pemberian poin berhasil.
